@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>To-Do List</title>
+  <link rel="icon" type="image/webp" href="assets/todo-icon.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="heading">
+        <img class="app-icon" src="assets/todo-icon.webp" alt="" aria-hidden="true">
+        <div>
+          <p class="eyebrow">PLAN YOUR DAY</p>
+          <h1>To-Do-list</h1>
+        </div>
+      </div>
+      <p class="subtitle">Keep your tasks organized and get things done.</p>
+    </header>
+
+    <section class="add-panel" aria-label="Add a task">
+      <form id="todo-form" class="input-section">
+        <label class="sr-only" for="todo-input">New task</label>
+        <input id="todo-input" type="text" maxlength="160"
+          placeholder="What do you need to do?" autocomplete="off">
+        <button id="add-button" class="btn btn-add" type="submit">
+          <span aria-hidden="true">＋</span> Add task
+        </button>
+      </form>
+      <p id="input-hint" class="input-hint">Press Enter to add a task.</p>
+    </section>
+
+    <section class="task-section" aria-label="Your tasks">
+      <div class="section-top">
+        <div>
+          <h2>My tasks</h2>
+          <p id="task-summary" class="task-summary">No tasks yet. Add your first task above.</p>
+        </div>
+        <div class="bulk-actions">
+          <button id="delete-selected" class="btn btn-light" type="button" disabled>Delete selected</button>
+          <button id="delete-all" class="btn btn-danger-light" type="button" disabled>Delete all</button>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter tasks">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+        <button class="filter-btn" type="button" data-filter="pending" aria-pressed="false">Pending <span id="pending-count">0</span></button>
+        <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completed <span id="completed-count">0</span></button>
+      </div>
+
+      <ul id="all-todos" class="todos-list" aria-live="polite"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-symbol" aria-hidden="true">✓</div>
+        <h3>Nothing here yet</h3>
+        <p>Add a task to get started, or choose another filter.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">Your tasks are saved automatically on this device.</footer>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>
